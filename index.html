@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returns Team | Shipment Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            height: auto;
+            max-height: 90vh;
+        }
+        
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(rgba(26, 41, 128, 0.9), rgba(38, 208, 206, 0.9)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .company-info {
+            margin-bottom: 30px;
+        }
+        
+        .company-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .company-logo i {
+            font-size: 28px;
+            margin-right: 10px;
+            color: #4dabf7;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .company-logo h1 {
+            font-size: 28px; /* Increased for RETURNS TEAM */
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .department-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        .left-panel h2 {
+            font-size: 26px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        .left-panel p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .features {
+            list-style-type: none;
+        }
+        
+        .features li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .features li:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .features i {
+            margin-right: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .features span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .login-form-container {
+            flex: 1;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 26px;
+            color: #1a2980;
+            margin-bottom: 8px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .form-header h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            border-radius: 2px;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .input-with-icon input:focus {
+            border-color: #1a2980;
+            box-shadow: 0 0 0 2px rgba(26, 41, 128, 0.1);
+            outline: none;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember input {
+            margin-right: 6px;
+            accent-color: #1a2980;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(to right, #162471, #22b9b7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(26, 41, 128, 0.2);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .security-notice {
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #1a2980;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .security-notice i {
+            color: #1a2980;
+            margin-right: 8px;
+            margin-top: 2px;
+            font-size: 13px;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+            
+            .left-panel {
+                padding: 30px 25px;
+            }
+            
+            .login-form-container {
+                padding: 30px 25px;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .features li {
+                padding: 8px;
+            }
+            
+            .features i {
+                width: 34px;
+                height: 34px;
+                margin-right: 10px;
+            }
+            
+            .company-logo h1 {
+                font-size: 24px;
+            }
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 15px;
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel with Team Information -->
+        <div class="left-panel">
+            <div class="company-info">
+                <div class="company-logo">
+                    <i class="fas fa-users"></i> <!-- Changed to users icon for team -->
+                    <h1>RETURNS TEAM</h1> <!-- Changed from Westbury Holdings -->
+                </div>
+                <div class="department-tag">Westbury Holdings Private Limited</div> <!-- Updated text -->
+            </div>
+            
+            <h2>Returns Management Portal</h2>
+            <p>Welcome to the secure Returns Shipment portal. Access your dashboard to manage, track, and process return shipments efficiently.</p>
+            
+            <ul class="features">
+                <li>
+                    <i class="fas fa-truck-loading"></i>
+                    <span>Inward Shipment</span>
+                </li>
+                <li>
+                    <i class="fas fa-ban"></i>
+                    <span>Reject Shipment</span>
+                </li>
+                <li>
+                    <i class="fas fa-file-contract"></i>
+                    <span>Create MDC</span>
+                </li>
+                <li>
+                    <i class="fas fa-file-download"></i>
+                    <span>POD Extractor</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Right Panel with Login Form -->
+        <div class="login-form-container">
+            <div class="form-header">
+                <h2>Returns Department Login</h2>
+                <p>Enter your credentials to access the portal</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">User ID</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter your employee ID" required>
+                    </div>
+                    <div class="error-message" id="usernameError">Please enter your employee ID</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError">Please enter your password</div>
+                </div>
+                
+                <div class="options">
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember this device</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login to Portal
+                </button>
+            </form>
+            
+            <div class="security-notice">
+                <i class="fas fa-info-circle"></i>
+                <div>This portal is for authorized personnel only. All activities are logged and monitored for security purposes.</div>
+            </div>
+            
+            <div class="footer-note">
+                © 2025 Returns Team. All rights reserved. | Portal v3.5
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRVzdW9lGh1IvR3wPTTyLz_IlIQ1YUPUg",
+            authDomain: "wbsinword.firebaseapp.com",
+            projectId: "wbsinword",
+            storageBucket: "wbsinword.firebasestorage.app",
+            messagingSenderId: "3660025945",
+            appId: "1:3660025945:web:470a57e842b79a7ff5a148",
+            databaseURL: "https://wbsinword-default-rtdb.asia-southeast1.firebasedatabase.app/"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            
+            // Reset error messages
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+            
+            let isValid = true;
+            
+            // Basic validation - सिर्फ empty check
+            if (username === '') {
+                usernameError.textContent = 'Please enter your employee ID';
+                usernameError.style.display = 'block';
+                isValid = false;
+            }
+            
+            if (password === '') {
+                passwordError.textContent = 'Please enter your password';
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Start authentication process
+            const loginBtn = document.querySelector('.login-btn');
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            loginBtn.disabled = true;
+            
+            // Firebase में user ID check करें
+            const userRef = database.ref('Profile/' + username);
+            
+            userRef.once('value')
+                .then((snapshot) => {
+                    if (snapshot.exists()) {
+                        // User ID exists, अब password check करें
+                        const userData = snapshot.val();
+                        
+                        // Check if Password field exists and matches
+                        if (userData.Password && userData.Password === password) {
+                            // Store user ID in localStorage
+                            localStorage.setItem('profile', username);
+                            
+                            // Show success message
+                            loginBtn.innerHTML = '<i class="fas fa-check"></i> Login Successful!';
+                            loginBtn.style.background = 'linear-gradient(to right, #2ecc71, #27ae60)';
+                            
+                            // Redirect to home page after 1 second
+                            setTimeout(() => {
+                                window.location.href = 'home.html';
+                            }, 1000);
+                        } else {
+                            // Password doesn't match
+                            throw new Error('Invalid password');
+                        }
+                    } else {
+                        // User ID not found in Firebase
+                        throw new Error('User ID not found');
+                    }
+                })
+                .catch((error) => {
+                    // Handle errors
+                    console.error('Login error:', error);
+                    
+                    if (error.message === 'User ID not found') {
+                        usernameError.textContent = 'Employee ID not found in system';
+                        usernameError.style.display = 'block';
+                    } else if (error.message === 'Invalid password') {
+                        passwordError.textContent = 'Incorrect password. Please try again';
+                        passwordError.style.display = 'block';
+                    } else {
+                        // Generic error
+                        alert('Login failed. Please try again or contact support.');
+                    }
+                    
+                    // Reset button
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                    loginBtn.style.background = 'linear-gradient(to right, #1a2980, #26d0ce)';
+                });
+        });
+        
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Add focus effect to inputs
+        window.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.borderColor = '#1a2980';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.borderColor = '#ddd';
+                });
+            });
+        });
+
+        // Demo credentials auto-fill for testing (remove in production)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'd') {
+                document.getElementById('username').value = 'EMP001';
+                document.getElementById('password').value = 'demo123';
+                alert('Demo credentials filled: EMP001 / demo123\n\nNote: This will only work if these credentials exist in your Firebase database.');
+            }
+        });
+    </script>
+</body>
+</html>
